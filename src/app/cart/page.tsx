@@ -298,7 +298,13 @@ disabled:cursor-not-allowed">
 
 
       <TableCell >
-        <Button disabled={removeDisabled} onClick={() => removeProduct(product.product.id, product.count)} className='cursor-pointer disabled:bg-red-600 disabled:cursor-not-allowed'>Remove</Button>
+       <Button
+  isDisabled={removeDisabled}
+  onClick={() => removeProduct(product.product.id, product.count)}
+  className='cursor-pointer disabled:bg-red-600 disabled:cursor-not-allowed'
+>
+  Remove
+</Button>
       </TableCell>
     </TableRow>
   ))}

@@ -1,4 +1,5 @@
-import { ProductType } from "./route.type";
+
+import { ProductType } from "./product.type";
 
 export interface CartData {
   cartOwner: string;

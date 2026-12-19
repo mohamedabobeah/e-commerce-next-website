@@ -1,11 +1,13 @@
 
+
 import { ProductType } from "../types/product.type";
+import { ProductsPage, ShopQuery } from "../types/shop.type";
 
 // Get All Products
 export async function getAllProducts(): Promise<ProductType[] | undefined> {
   try {
     const res = await fetch(
-      `https://ecommerce.routemisr.com/api/v1/products`,
+      "https://ecommerce.routemisr.com/api/v1/products",
       {
         cache: "force-cache",
       }
@@ -41,41 +43,25 @@ export async function getSingleProduct(
 }
 
 // Get Products By Category
-
 export async function getProductsByCategory(
   categoryId: string
 ): Promise<ProductType[] | undefined> {
   try {
-    const url = `https://ecommerce.routemisr.com/api/v1/products?category[in]=${categoryId}`; 
-
-   
-
-    console.log("Category ID:", categoryId);
-    console.log("Products URL:", url);
+    const url = `https://ecommerce.routemisr.com/api/v1/products?category[in]=${categoryId}`;
 
     const res = await fetch(url, {
       cache: "no-store",
     });
 
-  
-
-      
+    if (!res.ok) return undefined;
 
     const data = await res.json();
 
-      
-
-  
-
     return data.data as ProductType[];
   } catch (err) {
-   
     return undefined;
   }
-}          
-
-
-
+}
 
 // Get Products By Brand
 export async function getProductsByBrand(
@@ -95,24 +81,14 @@ export async function getProductsByBrand(
 
     return data.data as ProductType[];
   } catch (error) {
-    
     return undefined;
   }
-}  
-
-
-
-
-
-
-
-
-// ADD this function at the end of src/api/services/routemisr.service.ts
-// and add this import at the top of the file:
-// import { ProductsPage, ShopQuery } from "../types/shop.type";
+}
 
 // Get Products (search + filters + sort + pagination)
-export async function getProducts(query: ShopQuery = {}): Promise<ProductsPage> {
+export async function getProducts(
+  query: ShopQuery = {}
+): Promise<ProductsPage> {
   const emptyPage: ProductsPage = {
     products: [],
     currentPage: 1,
@@ -123,11 +99,13 @@ export async function getProducts(query: ShopQuery = {}): Promise<ProductsPage> 
 
   if (query.keyword) params.set("keyword", query.keyword);
   if (query.sort) params.set("sort", query.sort);
-  if (query.minPrice) params.set("price[gte]", query.minPrice);
-  if (query.maxPrice) params.set("price[lte]", query.maxPrice);
+  if (query.minPrice) params.set("price[gte]", String(query.minPrice));
+  if (query.maxPrice) params.set("price[lte]", String(query.maxPrice));
   if (query.brand) params.set("brand", query.brand);
 
-  query.category?.forEach((id) => params.append("category[in]", id));
+  query.category?.forEach((id) => {
+    params.append("category[in]", id);
+  });
 
   params.set("page", String(query.page ?? 1));
   params.set("limit", String(query.limit ?? 12));
@@ -150,8 +128,6 @@ export async function getProducts(query: ShopQuery = {}): Promise<ProductsPage> 
       numberOfPages: data.metadata?.numberOfPages ?? 1,
     };
   } catch (error) {
-    
     return emptyPage;
   }
 }
-

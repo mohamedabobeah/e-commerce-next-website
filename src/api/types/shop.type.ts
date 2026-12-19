@@ -1,9 +1,10 @@
+
 import { ProductType } from "./product.type";
 
-// the filters of the shop page (all of them come from the url)
+// Filters of the shop page
 export interface ShopQuery {
   keyword?: string;
-  sort?: string; // price | -price | -sold | -ratingsAverage ...
+  sort?: string;
   minPrice?: string;
   maxPrice?: string;
   brand?: string;
@@ -12,6 +13,7 @@ export interface ShopQuery {
   limit?: number;
 }
 
+// Products pagination response
 export interface ProductsPage {
   products: ProductType[];
   currentPage: number;
