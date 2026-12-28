@@ -48,7 +48,17 @@ export const authOptions: NextAuthOptions = {
             }
           );
 
-          const result = await res.json(); // object contains token | object error msg
+          const result = await res.json(); // object contains token | object error msg   
+
+
+console.log("LOGIN API STATUS:", res.status);
+
+console.log("LOGIN API RESULT:", {
+  statusMsg: result.statusMsg,
+  message: result.message,
+  hasUser: !!result.user,
+  hasToken: !!result.token,
+});
           
 
           // if res.ok ? ===> save token ==> cookies
