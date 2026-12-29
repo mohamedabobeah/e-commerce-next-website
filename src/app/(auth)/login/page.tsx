@@ -1,4 +1,4 @@
-"use client";
+"use client";  
 
 import Link from "next/link";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -39,25 +39,42 @@ export default function Login() {
     formState: { isSubmitting },
   } = form;
 
-  async function mySubmit(data: LoginType) {
+ async function mySubmit(data: LoginType) {
+  try {
+    console.log("LOGIN SUBMIT STARTED");
+
     const response = await signIn("credentials", {
-      ...data,
+      email: data.email,
+      password: data.password,
       redirect: false,
       callbackUrl: "/",
     });
 
+    console.log("NEXTAUTH SIGNIN RESPONSE:", response);
+
     if (response?.ok) {
-      toast.success("Welcome Back ❤", { duration: 3000, position: "top-center" });
+      toast.success("Welcome Back ❤", {
+        duration: 3000,
+        position: "top-center",
+      });
+
       router.push("/");
       router.refresh();
     } else {
-      toast.error("Invalid email or password", {
+      toast.error(response?.error || "Invalid email or password", {
         duration: 3000,
         position: "top-center",
       });
     }
-  }
+  } catch (err) {
+    console.error("LOGIN SUBMIT ERROR:", err);
 
+    toast.error("Something went wrong. Please try again.", {
+      duration: 3000,
+      position: "top-center",
+    });
+  }
+}
   return (
     <AuthSplitLayout
       title="Welcome Back!"
